@@ -4,41 +4,33 @@
   pkgs,
   inputs,
   secretsDir,
+  customLib,
   ...
 }:
 let
+  wrapExtraPkgs = customLib.wrappers.withExtraPath pkgs;
   llm-agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-  opencode-llm = llm-agents.opencode2;
   toRelativeHome = path: lib.removePrefix "/" (lib.removePrefix config.home.homeDirectory path);
 
-  opencode-wrapped =
-    extraPkgs:
-    pkgs.symlinkJoin {
-      inherit (opencode-llm) meta version;
-      name = "${lib.getName opencode-llm}-wrapped-${lib.getVersion opencode-llm}";
-      paths = [ opencode-llm ];
-      preferLocalBuild = true;
-      buildInputs = [ pkgs.makeWrapper ];
-      postBuild = ''
-        wrapProgram $out/bin/opencode2 \
-          --run 'export OPENCODE_ENABLE_EXA=1' \
-          --suffix PATH : ${lib.makeBinPath extraPkgs}
-      '';
-    };
-
-  pi-coding-agent-wrapped =
-    extraPkgs:
-    pkgs.symlinkJoin {
-      inherit (pkgs.pi-coding-agent) meta version;
-      name = "${lib.getName pkgs.pi-coding-agent}-wrapped-${lib.getVersion pkgs.pi-coding-agent}";
-      paths = [ pkgs.pi-coding-agent ];
-      preferLocalBuild = true;
-      nativeBuildInputs = [ pkgs.makeWrapper ];
-      postBuild = ''
-        wrapProgram $out/bin/pi \
-          --suffix PATH : ${lib.makeBinPath extraPkgs}
-      '';
-    };
+  python3withPackages = (
+    pkgs.python3.withPackages (
+      ps: with ps; [
+        numpy
+        pillow
+        virtualenv
+      ]
+    )
+  );
+  extraPkgs = builtins.attrValues {
+    inherit (pkgs)
+      ffmpeg
+      nodejs
+      pandoc
+      uv
+      ;
+    inherit python3withPackages;
+  };
+  getWrapped = pkg: wrapExtraPkgs pkg extraPkgs;
 
   gatewayPort = config.services.mcp-gateway.settings.server.port or 39400;
   piConfigDir = "${config.xdg.configHome}/pi/agent";
@@ -49,19 +41,13 @@ in
     inputs.ataraxiasjel-nur.homeManagerModules.mcp-gateway
   ];
 
-  home.packages = with pkgs; [
-    (pi-coding-agent-wrapped [
-      (python3.withPackages (
-        ps: with ps; [
-          virtualenv
-        ]
-      ))
-      nodejs
-      uv
-    ])
-    llm-agents.command-code
-    llm-agents.zcode
-    llm-agents.opencode2-desktop
+  home.packages = with llm-agents; [
+    (getWrapped opencode2)
+    (getWrapped opencode2-desktop)
+    (getWrapped pi)
+    (getWrapped command-code)
+    (getWrapped zcode)
+    (openchamber.override { opencode2 = (getWrapped opencode2); })
   ];
   home.sessionVariables = {
     PI_CODING_AGENT_DIR = piConfigDir;
@@ -89,23 +75,7 @@ in
   programs.opencode = {
     enable = true;
     enableMcpIntegration = true;
-    package = (
-      opencode-wrapped (
-        with pkgs;
-        [
-          ffmpeg
-          (python3.withPackages (
-            ps: with ps; [
-              numpy
-              pillow
-              virtualenv
-            ]
-          ))
-          nodejs
-          uv
-        ]
-      )
-    );
+    package = getWrapped llm-agents.opencode2;
     settings = {
       small_model = "opencode/deepseek-v4.1-flash-free";
       model = "opencode-go/deepseek-v4.1-flash";
