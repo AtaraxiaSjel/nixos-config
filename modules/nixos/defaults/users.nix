@@ -52,6 +52,7 @@ in
       remna-overlay = 355;
       srs-sync = 356;
       garage = 357;
+      memos = 358;
     };
   };
 }

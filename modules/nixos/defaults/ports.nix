@@ -44,6 +44,7 @@ in
       headscale-grpc = 50443;
       home-assistant = 8123;
       inpx-web = 12380;
+      memos = 5230;
       kiwix = 8030;
       lldap-web = 6100;
       niks3 = 5751;
