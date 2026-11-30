@@ -129,4 +129,33 @@
         message = "Duplicate values detected in ${label}: ${lib.concatStringsSep ", " details}";
       };
   };
+
+  wrappers = {
+    # Symlink-joins `package` and appends `extraPkgs` to PATH for every binary in $out/bin.
+    # The wrapper execs the binary from the original package, so argv[0]-based dispatch
+    # (e.g. coreutils multi-call binaries) keeps working.
+    # Usage:
+    #   customLib.wrappers.withExtraPath pkgs pkgs.some-package [ pkgs.ffmpeg pkgs.nodejs ]
+    withExtraPath =
+      pkgs: package: extraPkgs:
+      pkgs.symlinkJoin {
+        inherit (package) meta version;
+        name = "${lib.getName package}-wrapped-${lib.getVersion package}";
+        paths = [ package ];
+        preferLocalBuild = true;
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          if [ -d "$out/bin" ]; then
+            for bin in "$out"/bin/*; do
+              [ -f "$bin" ] && [ -x "$bin" ] || continue
+              binName="$(basename "$bin")"
+              rm -f "$bin"
+              makeWrapper "${package}/bin/$binName" "$bin"${
+                lib.optionalString (extraPkgs != [ ]) " --prefix PATH : ${lib.makeBinPath extraPkgs}"
+              }
+            done
+          fi
+        '';
+      };
+  };
 }
