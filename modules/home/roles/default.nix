@@ -72,6 +72,14 @@ in
         xdg.configFile."nixpkgs/config.nix".text = mkDefault ''
           { allowUnfree = true; android_sdk.accept_license = true; }
         '';
+        xdg.userDirs = {
+          enable = true;
+          createDirectories = true;
+          desktop = config.home.homeDirectory;
+          publicShare = config.home.homeDirectory;
+          templates = config.home.homeDirectory;
+          projects = config.home.homeDirectory;
+        };
 
         # Does not do anything until quadlet is enabled
         virtualisation.quadlet.autoUpdate.enable = mkDefault true;
