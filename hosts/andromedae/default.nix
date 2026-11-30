@@ -11,6 +11,8 @@ let
   defaultUser = config.ataraxia.defaults.users.defaultUser;
   gh-token-nix = config.sops.secrets.gh-token-nix.path;
 
+  lanAddress = "10.10.10.100";
+
   niks3-wrapped = pkgs.symlinkJoin {
     inherit (pkgs.niks3) meta version;
     name = "${getName pkgs.niks3}-wrapped-${getVersion pkgs.niks3}";
@@ -74,7 +76,7 @@ in
     bridge.enable = true;
     ipv4 = [
       {
-        address = "10.10.10.100/24";
+        address = "${lanAddress}/24";
         gateway = "10.10.10.1";
       }
     ];
@@ -370,6 +372,22 @@ in
     !include ${gh-token-nix}
   '';
 
+  # dufs lan share
+  services.dufs = {
+    enable = true;
+    bindAddresses = [ lanAddress ];
+    port = 5000;
+    openFirewall = true;
+    user = defaultUser;
+    group = "users";
+    servePath = "/srv/share";
+    settings = {
+      allow-delete = true;
+      allow-upload = true;
+      compress = "low";
+      hidden = [ "*.tmp" ];
+    };
+  };
   # Auto-mount lan nfs share
   fileSystems =
     let
