@@ -53,6 +53,7 @@ in
       srs-sync = 356;
       garage = 357;
       memos = 358;
+      memogram = 359;
     };
   };
 }
