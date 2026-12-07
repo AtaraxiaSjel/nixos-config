@@ -25,13 +25,26 @@ in
     programs.spicetify = mkIf cfg.spicetify {
       enable = true;
       experimentalFeatures = true;
+      enabledCustomApps = with spicePkgs.apps; [
+        historyInSidebar
+        reddit
+      ];
       enabledExtensions = with spicePkgs.extensions; [
         adblock
+        aiBandBlocker
+        copyToClipboard
+        fullAlbumDate
         hidePodcasts
+        keyboardShortcut
+        lastfm
+        playingSource
+        playNext
+        romajiConvert
         shuffle
+        songStats
       ];
-      theme = spicePkgs.themes.catppuccin;
-      colorScheme = if config ? catppuccin then config.catppuccin.flavor else "mocha";
+      # colorScheme = "dark";
+      theme = spicePkgs.themes.comfy;
       windowManagerPatch = true;
     };
 
