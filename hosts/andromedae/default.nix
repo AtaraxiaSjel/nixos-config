@@ -94,7 +94,7 @@ in
 
   # Home-manager
   home-manager.users.${defaultUser} = { config, lib, ... }: {
-    imports = [ ./ai.nix ];
+    imports = [ ./ai ];
     # TODO: remove after migrate to use lua config
     catppuccin.alacritty.enable = false;
     catppuccin.hyprland.enable = false;
@@ -268,6 +268,8 @@ in
       "${pkgs.xrandr}/bin/xrandr --output DP-3 --primary"
     ];
 
+    sops.age.keyFile = "/home/${config.home.username}/.config/sops/age/keys.txt";
+
     persist.state.directories = [
       ".anydesk"
       ".config/aws"
@@ -292,6 +294,46 @@ in
     home.stateVersion = "26.05";
   };
 
+  # TODO: move to its own module
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      # Base for native extensions and GUI toolkits
+      glib
+      fontconfig
+      freetype
+      dbus
+      expat
+      libGL
+      mesa
+      libdrm
+      libgbm
+      libxkbcommon
+      # Chromium / Electron / Playwright runtime
+      nss
+      nspr
+      alsa-lib
+      cups
+      atk
+      at-spi2-atk
+      at-spi2-core
+      pango
+      cairo
+      gdk-pixbuf
+      gtk3
+      # X11
+      libx11
+      libxcb
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxrandr
+      libxshmfence
+      libxtst
+    ];
+  };
+
   hardware.uinput.enable = true;
   hardware.keyboard.qmk.enable = true;
   services.udev.packages = [ pkgs.via ];
@@ -304,7 +346,6 @@ in
     wal_init_zero = "off";
     wal_recycle = "off";
   };
-  programs.nix-ld.enable = true;
   programs.obs-studio.enable = true;
   programs.obs-studio.package =
     inputs.ataraxiasjel-builds.packages.${pkgs.stdenv.hostPlatform.system}.obs-studio;
