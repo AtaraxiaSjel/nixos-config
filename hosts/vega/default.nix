@@ -11,6 +11,7 @@ in
   imports = [
     ./disk-config.nix
     ./boot.nix
+    ./powersave.nix
 
     inputs.catppuccin.nixosModules.catppuccin
   ];
