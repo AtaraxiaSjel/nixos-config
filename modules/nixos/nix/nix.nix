@@ -69,6 +69,7 @@ in
           # "https://attic.xuyh0120.win/lantian"
         ];
         extra-trusted-public-keys = [
+          "andromedae:ES7JqlM1nQRUXTv/oHbslnYyJjYfwSprVQq6sLVMR8g="
           "niks3-cache-1:mWjWeKHFjNzVi16l+ytwBdEZtyJAJnuCkEPnTCioNwc="
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
           "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
@@ -79,10 +80,7 @@ in
           "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
           # "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
         ];
-        trusted-users = [
-          "root"
-          "@wheel"
-        ];
+        trusted-users = [ "root" ];
         use-xdg-base-directories = true;
       };
     };
