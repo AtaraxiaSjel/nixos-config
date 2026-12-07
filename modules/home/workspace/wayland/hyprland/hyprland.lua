@@ -492,9 +492,6 @@ hl.config({
   animations = {
     enabled = true,
   },
-  debug = {
-    full_cm_proto = true,
-  },
   decoration = {
     blur = {
       enabled = true,
@@ -556,6 +553,9 @@ hl.config({
     enable_anr_dialog = false,
     mouse_move_enables_dpms = true,
     vrr = 1,
+  },
+  render = {
+    cm_auto_hdr = 0,
   },
 })
 
