@@ -90,6 +90,11 @@ in
     "riscv32-linux"
     "riscv64-linux"
   ];
+  boot.kernelParams = [
+    "zfs.zfs_arc_max=${toString (4 * 1024 * 1024 * 1024)}"
+    "zfs.zfs_arc_min=${toString (512 * 1024 * 1024)}"
+    "zfs.zfs_arc_sys_free=${toString (1 * 1024 * 1024 * 1024)}"
+  ];
 
   boot.kernelModules = [ "amneziawg" ];
   boot.extraModulePackages = with config.boot.kernelPackages; [ amneziawg ];
