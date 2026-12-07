@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   inputs,
   ...
 }:
@@ -75,6 +76,7 @@ in
         xdg.userDirs = {
           enable = true;
           createDirectories = true;
+          setSessionVariables = false;
           desktop = config.home.homeDirectory;
           publicShare = config.home.homeDirectory;
           templates = config.home.homeDirectory;
@@ -117,6 +119,11 @@ in
         ataraxia.wayland.wlogout.enable = mkDefault true;
 
         ataraxia.wayland.noctalia.enable = mkDefault true;
+
+        home.sessionVariables = {
+          BROWSER = "xdg-open";
+        };
+        home.packages = [ pkgs.xdg-utils ];
       };
       laptopRole = recursiveUpdate desktopRole {
         ataraxia.wayland.waybar.laptopWidgets = true;
