@@ -69,6 +69,8 @@ in
     "/var/log"
   ];
 
+  ataraxia.networkmanager.enable = false;
+  networking.networkmanager.enable = false;
   ataraxia.networkd = {
     enable = true;
     ifname = "enp10s0";
