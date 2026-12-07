@@ -77,12 +77,12 @@ in
               allowedTCPPorts = [
                 8888
                 8889
-                8900
+                8890
               ];
               rejectPackets = false;
             };
           };
-          system.stateVersion = "25.05";
+          system.stateVersion = "26.11";
         };
     };
   };
