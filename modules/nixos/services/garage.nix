@@ -44,6 +44,7 @@ let
   s3ProxySettings = {
     useACMEHost = mkForce domain-s3;
     kTLS = true;
+    http2 = false;
     locations."/" = {
       proxyPass = "http://127.0.0.1:${ports.garage-s3.str}";
       extraConfig = ''
@@ -53,6 +54,8 @@ let
         proxy_buffers 32 1024k;
         proxy_buffer_size 1024k;
         proxy_read_timeout 86400;
+        proxy_request_buffering off;
+        proxy_send_timeout 3600;
       '';
     };
     # locations."/" = {
