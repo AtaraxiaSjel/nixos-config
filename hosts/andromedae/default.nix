@@ -4,12 +4,14 @@
   lib,
   inputs,
   secretsDir,
+  flake-self,
   ...
 }:
 let
   inherit (lib) getName getVersion mkForce;
   defaultUser = config.ataraxia.defaults.users.defaultUser;
   gh-token-nix = config.sops.secrets.gh-token-nix.path;
+  age-secret-keys = config.sops.secrets.age-secret-keys.path;
 
   lanAddress = "10.10.10.100";
 
@@ -38,11 +40,33 @@ in
     inputs.lsfg-vk.nixosModules.default
   ];
 
-  # nixpkgs.overlays = [
-  #   (final: prev: (import (flake-self + /overlays/andromedae.nix) inputs) final prev)
-  # ];
+  nixpkgs.overlays = [
+    (final: prev: (import (flake-self + /overlays/andromedae.nix) inputs) final prev)
+  ];
+
+  sops.secrets.nix-secret-key.sopsFile = secretsDir + /${config.networking.hostName}/nix.yaml;
+  sops.secrets.age-secret-keys = {
+    sopsFile = secretsDir + /${config.networking.hostName}/age.yaml;
+    owner = defaultUser;
+  };
+  sops.secrets.niks3-api-token = {
+    sopsFile = secretsDir + /misc.yaml;
+    owner = defaultUser;
+  };
+  # Github api token for rate-limiting
+  sops.secrets.gh-token-nix = {
+    sopsFile = secretsDir + /misc.yaml;
+    owner = defaultUser;
+    group = "root";
+    mode = "440";
+  };
+  nix.extraOptions = ''
+    !include ${gh-token-nix}
+  '';
+  nix.settings.secret-key-files = [ config.sops.secrets.nix-secret-key.path ];
 
   catppuccin.enable = true;
+  catppuccin.autoEnable = true;
   catppuccin.accent = "mauve";
   catppuccin.flavor = "mocha";
   catppuccin.cache.enable = true;
@@ -102,6 +126,11 @@ in
   # Home-manager
   home-manager.users.${defaultUser} = { config, lib, ... }: {
     imports = [ ./ai ];
+    # sops.age.keyFile = "/home/${config.home.username}/.config/sops/age/keys.txt";
+    sops.age.keyFile = age-secret-keys;
+    nix.extraOptions = ''
+      !include ${gh-token-nix}
+    '';
     # TODO: remove after migrate to use lua config
     catppuccin.alacritty.enable = false;
     catppuccin.hyprland.enable = false;
@@ -127,10 +156,6 @@ in
     ataraxia.programs.zed-editor.enable = true;
     ataraxia.programs.zen-browser.enable = true;
     ataraxia.services.modprobed-db.enable = true;
-
-    nix.extraOptions = ''
-      !include ${gh-token-nix}
-    '';
 
     programs.nh.enable = true;
     programs.nh.osFlake = "${config.home.homeDirectory}/nixos-config";
@@ -275,8 +300,6 @@ in
       "${pkgs.xrandr}/bin/xrandr --output DP-3 --primary"
     ];
 
-    sops.age.keyFile = "/home/${config.home.username}/.config/sops/age/keys.txt";
-
     persist.state.directories = [
       ".anydesk"
       ".config/aws"
@@ -403,21 +426,6 @@ in
             # This tells the efi protocol to call the specified EFI file and load it.
             path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
             comment: Boot Microsoft Windows
-  '';
-
-  sops.secrets.niks3-api-token = {
-    sopsFile = secretsDir + /misc.yaml;
-    owner = defaultUser;
-  };
-  # Github api token for rate-limiting
-  sops.secrets.gh-token-nix = {
-    sopsFile = secretsDir + /misc.yaml;
-    owner = defaultUser;
-    group = "root";
-    mode = "440";
-  };
-  nix.extraOptions = ''
-    !include ${gh-token-nix}
   '';
 
   # dufs lan share
