@@ -18,8 +18,8 @@ in
       autoStart = true;
       containerConfig = {
         # updater: strategy=semver-best, semver=>=1.0,<2.0
-        # Tags: 1.3.8, latest
-        image = "docker.io/chrisbenincasa/tunarr@sha256:88122a21c21e62c3786db786cb2725f2b94da538ea613d08febb67bf3d912e3e";
+        # Tags: 2026.11.3, latest
+        image = "docker.io/chrisbenincasa/tunarr@sha256:2652fda0d1058975e586916c32943562dd846cc13416fec727ac7aee181825d9";
         pod = pods.media-stack.ref;
         devices = [ "/dev/dri/renderD128" ];
         environments = {

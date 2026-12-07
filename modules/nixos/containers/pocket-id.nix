@@ -94,8 +94,8 @@ in
           user = "${users.pocket-id.uidStr}:${users.pocket-id.gidStr}";
           readOnly = true;
           # updater: strategy=semver-best, semver=>=2.0,<3.0, variant=-distroless
-          # Tags: v2.14.0-distroless
-          image = "ghcr.io/pocket-id/pocket-id@sha256:e0f83a42a78d0759b6d2d8c7380ef0fa8a4c95dfa01ad88740a073ae9cc4ba94";
+          # Tags: v2.19.3-distroless
+          image = "ghcr.io/pocket-id/pocket-id@sha256:6a0045a89b80fa6624c091786e7be132a4dde880ca64727a6b019c056b091982";
           networks = with networks; [
             br-services.ref
             lldap.ref

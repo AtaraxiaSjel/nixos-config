@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  secretsDir,
+  ...
+}:
 let
   inherit (lib) mkEnableOption mkIf;
 
@@ -13,21 +18,23 @@ in
   };
 
   config = mkIf cfg.recyclarr {
+    sops.secrets.recyclarr-api-key.sopsFile = secretsDir + /${cfg.sopsDir}/recyclarr.yaml;
+    sops.templates.recyclarr-env = {
+      content = "RECYCLARR_API_KEY=${config.sops.placeholder.recyclarr-api-key}";
+      restartUnits = [ "recyclarr.service" ];
+    };
+
     virtualisation.quadlet.containers.recyclarr = {
       autoStart = true;
       containerConfig = {
-        # updater: strategy=semver-best, semver=>=8.0,<9.0
-        # Tags: 8.7.2
-        image = "ghcr.io/recyclarr/recyclarr@sha256:6e69e009e1cd7493ff6093e8e187b5d3788c75b4a2c0c5127b6a1beda1c19728";
+        # updater: strategy=semver-best, semver=>=9,<10
+        # Tags: 9
+        image = "ghcr.io/recyclarr/recyclarr@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7";
         pod = pods.media-stack.ref;
         user = "1000:100";
-        environments = {
-          CRON_SCHEDULE = "@daily";
-          TZ = "Europe/Moscow";
-        };
-        volumes = [
-          "${nas-path}/configs/recyclarr:/config"
-        ];
+        environments.TZ = "Europe/Moscow";
+        environmentFiles = [ config.sops.templates.recyclarr-env.path ];
+        volumes = [ "${nas-path}/configs/recyclarr:/config" ];
       };
     };
   };

@@ -30,8 +30,8 @@ in
     virtualisation.quadlet.containers.tg-music-bot = {
       autoStart = true;
       containerConfig = {
-        # Tags: latest, 3.0.2, 3.0
-        image = "ghcr.io/eeegoloauq/music-bot@sha256:2893f38b1cdec9581bd19e602f9979e151c8cedec9af59ef8073b04e3a66c677";
+        # Tags: latest, 3.0.5, 3.0
+        image = "ghcr.io/eeegoloauq/music-bot@sha256:8c8918ef536076e1c91121708d69970017c284bf8167723da8c21165cfa4c4c9";
         pod = pods.media-stack.ref;
         environments = {
           SLSKD_HOST = "http://host.containers.internal:${ports.slskd.str}";

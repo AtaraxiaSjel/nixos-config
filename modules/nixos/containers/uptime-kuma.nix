@@ -29,9 +29,9 @@ in
       autoStart = true;
       containerConfig = {
         user = "${users.uptime-kuma.uidStr}:${users.uptime-kuma.gidStr}";
-        # updater: strategy=semver-best, variant=-rootless
-        # Tags: 2.5.5-slim-rootless
-        image = "docker.io/louislam/uptime-kuma@sha256:a292237a108fa8843d09bb4066e738f02e913ef893542740f80c26556601ab77";
+        # updater: strategy=semver-best, semver=>=2.0,<3.0, variant=-slim-rootless
+        # Tags: 2.5.13-slim-rootless
+        image = "docker.io/louislam/uptime-kuma@sha256:fcd08ebd043fbd3ab05a5d58d908d64fe72d05afab67aa0616aa7e623c4bd227";
         networks = [
           networks.br-services.ref
           networks.dockerproxy.ref

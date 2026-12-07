@@ -16,12 +16,12 @@ let
 
   apply-proxy = pkgs.writeScript "applyproxy.sh" ''
     #!/bin/bash
-
+    set -e
     echo "Applying proxy to yt-dlp..."
     find /app/ -iname 'yt_dlp_base.py' -exec sed -i 's; "retries": 10,;"proxy": "${proxy}","retries": 10,;g' {} \;
 
     echo "Starting tubearchivist..."
-    /app/run.sh
+    exec /app/run.sh
   '';
 in
 {
@@ -41,18 +41,16 @@ in
       tubearchivist = {
         autoStart = true;
         containerConfig = {
-          # Tags: v0.5.10, unstable
-          image = "docker.io/bbilly1/tubearchivist@sha256:dfe723cf008520e1758ecc3e59e6ea8761dd10d5bb099cd87289e80f5bd66567";
+          # Tags: v0.6.1
+          image = "docker.io/bbilly1/tubearchivist@sha256:f316baf5263588f47f63343e9145c59c59c1b37489249c2c303f5ea8c430a9e6";
           pod = pods.media-stack.ref;
           entrypoint = "/applyproxy.sh";
+          user = "1000:100";
           environments = {
-            HOST_UID = "1000";
-            HOST_GID = "100";
             TZ = "Europe/Moscow";
             ES_URL = "http://archivist-es:9200";
             REDIS_CON = "redis://archivist-redis:6379";
             TA_PORT = "8000";
-            TA_BACKEND_PORT = "8001";
             TA_HOST = "https://tube.ataraxiadev.com";
             TA_USERNAME = "ataraxia";
             TA_AUTO_UPDATE_YTDLP = "release";
@@ -87,8 +85,8 @@ in
       archivist-es = {
         autoStart = true;
         containerConfig = {
-          # Tags: 8.19.0
-          image = "docker.io/bbilly1/tubearchivist-es@sha256:9da63fb1973ec3d57daf6916be948eddd0d8a404cc8e447c938480c85fe2c554";
+          # Tags: 9.5.5
+          image = "docker.io/bbilly1/tubearchivist-es@sha256:9513a22cd332402cb6fd6ef69844f4f78717190ba9e2e08cb72b3288839d84fa";
           pod = pods.media-stack.ref;
           environments = {
             ES_JAVA_OPTS = "-Xms1g -Xmx1g";

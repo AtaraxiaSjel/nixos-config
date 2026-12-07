@@ -47,7 +47,8 @@ in
       containerConfig = {
         addHosts = [ "host.containers.internal:host-gateway" ];
         user = "${users.garage.uidStr}:${users.garage.gidStr}";
-        image = "docker.io/genebit/garage-webui@sha256:70bad27066a1095b990986e26b4c1c187a05ae2b3be0efb3970fb684836efe00";
+        # Tags: latest, 1.2.0, sha-425e0fb
+        image = "docker.io/genebit/garage-webui@sha256:365438b91c007bf65b4ea9f8b7526f4de4a3fb4347ea2ebe8302b9b9cdca2c40";
         environments = {
           HOST = "0.0.0.0";
           PORT = ports.garage-webui.str;

@@ -110,8 +110,8 @@ in
           healthTimeout = "10s";
           pod = pods.remnawave.ref;
           # updater: track=18
-          # Tags: 18, latest, 18.6
-          image = "docker.io/library/postgres@sha256:86c951e05bf56c93d95d397747fb8820ac76cc3bedb78f43abd83eedbe3666ae";
+          # Tags: latest, 18, 18.7
+          image = "docker.io/library/postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328";
           volumes = [ "/srv/remnawave/database:/var/lib/postgresql" ];
         };
       };
@@ -136,8 +136,8 @@ in
             "--port 0"
           ];
           # updater: track=9-alpine
-          # Tags: 9-alpine, 9.1.2-alpine, 9.1.2-alpine3.24
-          image = "docker.io/valkey/valkey@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11";
+          # Tags: 9-alpine, 9.2.1-alpine, 9.2.1-alpine3.24
+          image = "docker.io/valkey/valkey@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66";
           volumes = [ "${volumes.valkey-socket.ref}:/var/run/valkey" ];
         };
       };
@@ -167,8 +167,8 @@ in
           healthTimeout = "5s";
           pod = pods.remnawave.ref;
           # updater: track=3
-          # Tags: 3, latest, 3.4.4
-          image = "docker.io/remnawave/backend@sha256:63ef481550bbf49dabfa514c95d94109619cc85607730b308f7ad0b9b5599f06";
+          # Tags: 3, latest, 3.4.1
+          image = "docker.io/remnawave/backend@sha256:a5b9f81fe2cfacec1c41bd2bb43fa1a5980228b81aa2e744be4adffa3a00135b";
           volumes = [ "${volumes.valkey-socket.ref}:/var/run/valkey" ];
         };
         unitConfig = rec {
@@ -188,8 +188,8 @@ in
           };
           environmentFiles = [ config.sops.secrets.remnawave-subs-env.path ];
           pod = pods.remnawave.ref;
-          # Tags: latest, 8.0.0
-          image = "docker.io/remnawave/subscription-page@sha256:04e8d479afb3598024e4018e9e15cd7fe879938250090a690ba39f1ee91b79ac";
+          # Tags: latest, 8.0.1
+          image = "docker.io/remnawave/subscription-page@sha256:ba8445b1e0d1c170cf314686ef638b73cabf42a0c6217d027e6cb958ca161ca6";
         };
       };
     };

@@ -16,8 +16,8 @@ in
     virtualisation.quadlet.containers.kavita = {
       autoStart = true;
       containerConfig = {
-        # Tags: latest, 0.9.1, v0.9.1.4-ls124
-        image = "docker.io/linuxserver/kavita@sha256:cf2a67b0eec795c8f94cfa27c2fba4c347d25deba5f15acffa24cb5a1115ffa8";
+        # Tags: latest, 0.9.1, v0.9.1.4-ls134
+        image = "docker.io/linuxserver/kavita@sha256:a8278b5343067887ecb83b80dcaf8eef52106c8d6a18c51f2a94f8d1f9032d2e";
         pod = pods.media-stack.ref;
         environments = {
           PUID = "1000";

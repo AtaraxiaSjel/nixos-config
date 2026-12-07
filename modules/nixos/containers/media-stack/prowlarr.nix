@@ -16,8 +16,8 @@ in
     virtualisation.quadlet.containers.prowlarr = {
       autoStart = true;
       containerConfig = {
-        # Tags: latest, 2.6.5, version-2.6.5.5623
-        image = "docker.io/linuxserver/prowlarr@sha256:c96b56d94d116a9f4de94bc23d3381689492e6c3cfb7435320e8d982e406f99a";
+        # Tags: latest, 3.1.0, version-3.1.0.5799
+        image = "docker.io/linuxserver/prowlarr@sha256:5411875d60114c4cedeb0a681b531da790b22e1901d7b15563a742dccea6e628";
         pod = pods.media-stack.ref;
         environments = {
           PUID = "1000";

@@ -21,8 +21,8 @@ in
       containerConfig = {
         memory = "6g";
         # updater: strategy=semver-best, semver=>=5.0,<6.0
-        # Tags: 5.2.3_v2.0.14-ls476, latest, 5.2.3
-        image = "docker.io/linuxserver/qbittorrent@sha256:2be038f3421f60f62e8e4bf201f66f385b68e4fbc9ed3ab79051069ea22e2650";
+        # Tags: 5.3.1_v2.1.3-ls492, latest, 5.3.1
+        image = "docker.io/linuxserver/qbittorrent@sha256:d8a89f6696f87d5c8490cdea6c18ce997841dd86444920c17989eb4faddd345a";
         pod = pods.media-stack.ref;
         environments = {
           PUID = "1000";

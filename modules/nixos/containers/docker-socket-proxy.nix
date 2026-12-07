@@ -33,8 +33,8 @@ in
         healthRetries = 3;
         healthStartPeriod = "20s";
         healthTimeout = "5s";
-        # Tags: latest, v0.5.0
-        image = "docker.io/tecnativa/docker-socket-proxy@sha256:1f5038b54f06c3e18422902cf00ba21803d1c97805aae032e5e6673d532d3459";
+        # Tags: latest, lts
+        image = "docker.io/tecnativa/docker-socket-proxy@sha256:2f1c79c16e1fb537eefaa200fb0a849a2c0356b73222f94cde252fa9de8dcfc4";
         networks = [ networks.dockerproxy.ref ];
         publishPorts = [ "127.0.0.1:${ports.docker-socket-proxy.str}:2375/tcp" ];
         volumes = [

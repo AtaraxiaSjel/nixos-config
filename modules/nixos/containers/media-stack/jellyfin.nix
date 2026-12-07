@@ -30,8 +30,8 @@ in
       autoStart = true;
       containerConfig = {
         # updater: strategy=semver-best, allow=12*
-        # Tags: 12.1ubu2604-ls50, latest, version-12.1ubu2604
-        image = "docker.io/linuxserver/jellyfin@sha256:51252e7a416e703cdc3cd91e8a54673a2430cc80409be8a38abe511411577b95";
+        # Tags: 12.4ubu2604-ls62, latest, version-12.4ubu2604
+        image = "docker.io/linuxserver/jellyfin@sha256:9f26191bf81291cc4b5daf8459813b28bbeec8f3ded052d0c17cba892b261f6d";
         pod = pods.media-stack.ref;
         environments = {
           PUID = "1000";

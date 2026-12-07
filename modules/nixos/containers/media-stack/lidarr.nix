@@ -17,8 +17,8 @@ in
       autoStart = true;
       containerConfig = {
         # updater: strategy=semver-best, semver=>=3.0,<4.0
-        # Tags: 3.1.6-develop, develop, develop-3.1.6.5078-ls265
-        image = "docker.io/linuxserver/lidarr@sha256:a3070470a131fbd4cdf4232f400200ce22035fa8995de72deaaa78a809afb2f4";
+        # Tags: 3.2.1-develop, develop, develop-3.2.1.5196-ls276
+        image = "docker.io/linuxserver/lidarr@sha256:5f36cedfe603361769edb883ae3ccecdcde7f9112dbc59191447b74380621b0e";
         pod = pods.media-stack.ref;
         environments = {
           PUID = "1000";
