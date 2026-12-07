@@ -67,6 +67,7 @@ in
       catppuccin.accent = cfg.accent;
       catppuccin.flavor = cfg.flavor;
       catppuccin.enable = true;
+      catppuccin.autoEnable = true;
       catppuccin.waybar.mode = "prependImport"; # or "createLink"
 
       catppuccin.firefox.enable = false;

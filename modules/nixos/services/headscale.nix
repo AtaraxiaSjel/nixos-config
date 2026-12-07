@@ -106,7 +106,7 @@ in
         grpc_listen_addr = "127.0.0.1:${ports.headscale-grpc.str}";
         grpc_allow_insecure = true;
         disable_check_updates = true;
-        ephemeral_node_inactivity_timeout = "4h";
+        node.ephemeral.inactivity_timeout = "4h";
       };
     };
     # Pin uid and gid

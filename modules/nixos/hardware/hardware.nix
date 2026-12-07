@@ -69,7 +69,7 @@ in
 
         hardware.amdgpu = lib.mkIf (cfg.gpuVendor == "amd") {
           opencl.enable = false;
-          initrd.enable = config.boot.initrd.systemd.enable;
+          initrd.enable = true;
         };
 
         environment.sessionVariables =

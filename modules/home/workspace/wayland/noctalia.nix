@@ -83,7 +83,7 @@ in
           };
         };
         idle = {
-          behaviour_order = [
+          behavior_order = [
             "screen-off"
             "lock"
           ];

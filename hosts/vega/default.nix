@@ -15,6 +15,7 @@ in
     inputs.catppuccin.nixosModules.catppuccin
   ];
   catppuccin.enable = true;
+  catppuccin.autoEnable = true;
   catppuccin.accent = "mauve";
   catppuccin.flavor = "mocha";
   catppuccin.cache.enable = true;

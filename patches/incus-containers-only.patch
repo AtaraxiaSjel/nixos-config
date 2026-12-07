@@ -1,24 +1,8 @@
-# Containers-only Incus for tachyon (NanoPi R3S LTS, headless router).
-# The stock module wires the full VM stack into the daemon closure; this
-# host runs containers only. Prize: ~850-950 MiB off the system closure.
-# Conscious trade-offs (each revertible by restoring one line):
-# no `incus launch --vm`, no OCI import (skopeo/umoci), no stateful
-# snapshots (criu), no LVM/ext4/XFS pool tools, no ACME via lego, no
-# wifi (iw), no `incus documentation` (doc), no VM console (spice-gtk).
 diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index e66f6ad87bd2..0bf69c3f428e 100644
 --- a/nixos/modules/virtualisation/incus.nix
 +++ b/nixos/modules/virtualisation/incus.nix
-@@ -5,6 +5,9 @@
-   ...
- }:
- 
-+# NOTE (patched for tachyon): containers-only policy, see
-+# patches/incus-containers-only.patch. Every VM-only reference below
-+# (qemu, OVMF, swtpm, virtiofsd, seabios, spice-gtk, docs) is stripped.
- let
-   cfg = config.virtualisation.incus;
- 
-@@ -20,56 +23,32 @@
+@@ -20,56 +20,32 @@ let
        cfg.package
        "/run/wrappers"
  
@@ -63,7 +47,7 @@ diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisati
        rsync
 -      skopeo
        squashfs-tools-ng
-       squashfsTools
+       squashfs-tools
        sshfs
 -      swtpm
        systemd
@@ -75,8 +59,8 @@ diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisati
        xz
        zstd
      ]
-@@ -95,53 +74,8 @@
-       libnvidia-container
+@@ -98,53 +74,8 @@ let
+       truenas-incus-ctl
      ];
  
 -  # https://github.com/lxc/incus/blob/cff35a29ee3d7a2af1f937cbb6cf23776941854b/internal/server/instance/drivers/driver_qemu.go#L123
@@ -129,29 +113,29 @@ diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisati
        INCUS_LXC_HOOK = "${cfg.lxcPackage}/share/lxc/hooks";
        INCUS_LXC_TEMPLATE_CONFIG = "${pkgs.lxcfs}/share/lxc/config";
        INCUS_USBIDS_PATH = "${pkgs.hwdata}/share/hwdata/usb.ids";
-@@ -343,9 +277,6 @@
+@@ -352,9 +283,6 @@ in
  
      environment.systemPackages = [
        cfg.clientPackage
 -
 -      # gui console support
 -      pkgs.spice-gtk
-     ];
- 
-     # Note: the following options are also declared in virtualisation.lxc, but
-@@ -395,14 +326,8 @@
-         r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules.d/,
+     ]
+     ++ lib.optionals cfg.storage.truenas.enable [
+       pkgs.truenas-incus-ctl
+@@ -408,15 +336,6 @@ in
          r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules.d/gconv-modules-extra.conf,
  
+         r /nix/store/*-etc-os-release,
+-
 -        # Support use of VM instance
 -        mrix ${pkgs.qemu_kvm}/bin/*,
--        k ${OVMF2MB.fd}/FV/*.fd,
--        k ${pkgs.OVMFFull.fd}/FV/*.fd,
-       ''
+-        r ${pkgs.qemu_kvm}/share/qemu/**,
+-        rk ${OVMF2MB.fd}/FV/*.fd,
+-        rk ${pkgs.OVMFFull.fd}/FV/*.fd,
+-      ''
 -      + lib.optionalString pkgs.stdenv.hostPlatform.isx86_64 ''
 -        k ${pkgs.seabios-qemu}/share/seabios/bios.bin,
--      '';
-+      ;
+       '';
      };
  
-     security.acme.certs = lib.mkIf (cfg.useACMEHost != null) {

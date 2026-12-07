@@ -41,6 +41,7 @@ in
 
     persist.state.directories = [
       ".config/modprobed-db"
+      ".local/share/modprobed-db"
     ];
   };
 }

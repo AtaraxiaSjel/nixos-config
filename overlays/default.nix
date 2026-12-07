@@ -25,13 +25,10 @@ in
   hyprlandUnstable = unstable.hyprland;
   jellyfin-mpv-shim = unstable.jellyfin-mpv-shim;
   matrix-tuwunel = unstable.matrix-tuwunel;
-  # TODO: Add back after 26.11 release
-  # nh = unstable.nh;
+  nh = unstable.nh;
   nix-index = unstable.nix-index;
   nixd = unstable.nixd;
   nixfmt = unstable.nixfmt;
-  # TODO: Remove after 26.11 release
-  nixos-rebuild-ng = unstable.nixos-rebuild-ng;
   osu-lazer = unstable.osu-lazer;
   osu-lazer-bin = unstable.osu-lazer-bin;
   pi-coding-agent = unstable.pi-coding-agent;
@@ -55,6 +52,8 @@ in
   yt-dlp = unstable.yt-dlp;
   zed-editor = unstable.zed-editor;
   # ai
+  agent-browser = unstable.agent-browser;
+  ast-grep = unstable.ast-grep;
   llama-cpp = unstable.llama-cpp-vulkan;
   llama-cpp-rocm = unstable.llama-cpp-rocm;
   llama-cpp-vulkan = unstable.llama-cpp-vulkan;
@@ -82,6 +81,10 @@ in
   wine = prev.wineWow64Packages.stagingFull;
   zen-browser = inputs.zen-browser.packages.${system}.default;
   zfs-dedup = inputs.zfs-dedup.packages.${system}.default;
+  # Use obs-studio wrapper from unstable
+  wrapOBS = unstable.wrapOBS.override {
+    obs-studio = final.obs-studio;
+  };
   ### Overrides ###
   arkivist = prev.arkivist.override {
     jdks = [
@@ -118,30 +121,6 @@ in
 
   intel-vaapi-driver = prev.intel-vaapi-driver.override { enableHybridCodec = true; };
 
-  # Move modprobed config to subdir. Easier to use with impermanence
-  modprobed-db = prev.modprobed-db.overrideAttrs (oa: {
-    nativeBuildInputs = [ prev.makeWrapper ] ++ oa.nativeBuildInputs or [ ];
-    postPatch = (oa.postPatch or "") + ''
-      substituteInPlace ./common/modprobed-db.in \
-        --replace-fail "/modprobed-db.conf" "/modprobed-db/modprobed-db.conf"
-      substituteInPlace ./common/modprobed-db.skel \
-        --replace-fail "/.config" "/.config/modprobed-db"
-    '';
-    postInstall = (oa.postInstall or "") + ''
-      wrapProgram $out/bin/modprobed-db \
-      --set PATH ${
-        with final;
-        lib.makeBinPath [
-          gawk
-          getent
-          coreutils
-          gnugrep
-          gnused
-          kmod
-        ]
-      }
-    '';
-  });
   pass-secret-service = prev.pass-secret-service.overrideAttrs (_: {
     installCheckPhase = null;
     postInstall = ''

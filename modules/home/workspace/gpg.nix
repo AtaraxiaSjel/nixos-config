@@ -14,9 +14,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    # For pinentry-gnome3
-    home.packages = [ pkgs.gcr ];
-
     programs.gpg = {
       enable = true;
       homedir = "${config.xdg.dataHome}/gnupg";
@@ -24,7 +21,7 @@ in
     services.gpg-agent = {
       enable = true;
       enableSshSupport = true;
-      pinentry.package = pkgs.pinentry-gnome3;
+      pinentry.package = pkgs.pinentry-qt;
       pinentry.program = "pinentry";
       sshKeys = [
         "7A7130ABF128CC2C32B3D6AD27515056B0193CE1"

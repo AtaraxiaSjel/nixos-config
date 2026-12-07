@@ -24,7 +24,7 @@
         dnsProvider = "cloudflare";
         credentialFiles."CF_DNS_API_TOKEN_FILE" = config.sops.secrets.cf-dns-api.path;
         extraLegoFlags = [
-          "--dns.propagation-wait"
+          "--dns.propagation.wait"
           "60s"
           "--eab"
         ];

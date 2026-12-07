@@ -7,7 +7,6 @@
   ataraxia.profiles.minimal = true;
   system.forbiddenDependenciesRegexes = lib.mkForce [ ];
 
-  boot.initrd.systemd.enable = false;
   # Requires initrd-systemd
   system.etc.overlay.enable = false;
   system.etc.overlay.mutable = false;

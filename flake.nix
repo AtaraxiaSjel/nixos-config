@@ -2,7 +2,7 @@
   description = "AtaraxiaSjel's NixOS configuration.";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     lite-config = {
@@ -18,7 +18,7 @@
       flake = false;
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     git-hooks = {
@@ -42,7 +42,7 @@
       inputs.git-hooks.follows = "git-hooks";
     };
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     disko = {
@@ -55,7 +55,8 @@
       inputs.home-manager.follows = "home-manager";
     };
     llm-agents = {
-      url = "github:numtide/llm-agents.nix"; # TODO: follow nixpkgs-unstable
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.flake-parts.follows = "flake-parts";
     };
     lsfg-vk = {
@@ -219,10 +220,10 @@
               system = "x86_64-linux";
               useHomeManager = false;
             };
-            cloverleaf = {
-              system = "x86_64-linux";
-              useHomeManager = false;
-            };
+            # cloverleaf = {
+            #   system = "x86_64-linux";
+            #   useHomeManager = false;
+            # };
             # matrix = {
             #   system = "x86_64-linux";
             #   useHomeManager = false;
@@ -231,10 +232,10 @@
               system = "x86_64-linux";
               useHomeManager = false;
             };
-            cygnus = {
-              system = "x86_64-linux";
-              useHomeManager = false;
-            };
+            # cygnus = {
+            #   system = "x86_64-linux";
+            #   useHomeManager = false;
+            # };
             # NixOS-VM = {
             #   system = "x86_64-linux";
             #   useHomeManager = false;
@@ -374,10 +375,8 @@
                     ssh-to-age
                     ;
                 }
-                ++ [
-                  nixos-rebuild-ng
-                  (builtins.attrValues scripts)
-                ]
+                ++ [ nixos-rebuild-ng ]
+                ++ builtins.attrValues scripts
                 ++ config.pre-commit.settings.enabledPackages;
             };
             pre-commit.check.enable = false;

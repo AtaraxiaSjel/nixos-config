@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -16,9 +15,8 @@ in
   config = mkIf cfg.enable {
     dbus.packages = [ config.programs.chromium.package ];
 
-    programs.chromium = {
+    programs.brave = {
       enable = true;
-      package = pkgs.brave;
     };
 
     persist.state.directories = [

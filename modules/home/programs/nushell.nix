@@ -27,6 +27,7 @@ in
       nushell = {
         enable = true;
         package = pkgs.nushell;
+        loadSessionVariables = true;
         # plugins = with pkgs; [];
         extraConfig = ''
           # alias the built in ls command so we don't shadow it

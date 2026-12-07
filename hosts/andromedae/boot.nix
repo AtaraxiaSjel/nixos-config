@@ -3,9 +3,10 @@
   ataraxia.defaults.boot.cachyosKernel = true;
   ataraxia.defaults.boot.kernelLevel = "zen4";
 
-  services.scx.enable = true;
-  # services.scx.scheduler = "scx_rustland";
-  services.scx.scheduler = "scx_pandemonium";
+  services.scx-loader = {
+    enable = true;
+    config.default_sched = "scx_pandemonium";
+  };
 
   boot = {
     kernelModules = [

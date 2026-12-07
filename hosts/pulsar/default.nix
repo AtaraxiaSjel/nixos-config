@@ -44,10 +44,10 @@
 
   systemd.enableStrictShellChecks = true;
   services.journald.storage = "volatile";
-  services.journald.extraConfig = ''
-    SystemMaxUse=8M
-    Compress=yes
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "8M";
+    Compress = true;
+  };
 
   users.users.root.initialHashedPassword = "$y$j9T$jpOuNmz7hPJPWPyT05FAZ/$0iFlDbkW4IetmbTWkq0/cdnXkQ.JDBDZgzz52sueLt3";
   services.openssh.enable = true;

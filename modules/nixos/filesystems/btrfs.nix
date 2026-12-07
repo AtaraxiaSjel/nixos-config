@@ -5,13 +5,11 @@
   ...
 }:
 let
-  inherit (builtins) map;
   inherit (lib)
     concatStringsSep
     mkIf
     mkEnableOption
     mkOption
-    mkBefore
     ;
   inherit (lib.types)
     bool
@@ -110,9 +108,7 @@ in
     in
     mkIf cfg.enable {
       boot.initrd = mkIf cfg.eraseOnBoot.enable {
-        postDeviceCommands = mkIf (!config.boot.initrd.systemd.enable) (mkBefore script);
-
-        systemd.services.rollback = mkIf config.boot.initrd.systemd.enable {
+        systemd.services.rollback = {
           description = "Rollback btrfs root subvolume to a pristine state on boot";
           wantedBy = [ "initrd.target" ];
           requires = [ cfg.eraseOnBoot.waitForDevice ];

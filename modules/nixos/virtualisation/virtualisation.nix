@@ -7,7 +7,8 @@
 }:
 let
   inherit (lib)
-    mapAttrs
+    attrNames
+    genAttrs
     mkEnableOption
     mkIf
     mkMerge
@@ -37,16 +38,14 @@ in
             ];
           };
         };
-        containers.registries.search = [
-          "docker.io"
-          "ghcr.io"
-          "quay.io"
-        ];
         containers.storage.settings = {
           storage = {
-            driver = "overlay";
-            graphroot = "/var/lib/containers/storage";
-            runroot = "/run/containers/storage";
+            # TODO: add rootless
+            rootful = {
+              driver = "overlay";
+              graphroot = "/var/lib/containers/storage";
+              runroot = "/run/containers/storage";
+            };
           };
         };
         quadlet = {
@@ -74,31 +73,35 @@ in
       networking.firewall = {
         trustedInterfaces =
           optional cfg.libvirt "virbr0" ++ optional (networks ? "br-services") "br-services";
-        interfaces = {
-          "podman*".allowedUDPPorts = mkIf cfg.podman [
-            53
-            5353
-          ];
-        }
-        // mapAttrs (_: _: {
-          allowedUDPPorts = [
-            53
-            5353
-          ];
-        }) config.virtualisation.quadlet.networks;
+        interfaces = (
+          genAttrs ([ "podman*" ] ++ attrNames config.virtualisation.quadlet.networks) (_: {
+            allowedUDPPorts = [
+              53
+              5353
+            ];
+            allowedTCPPorts = [
+              53
+              5353
+            ];
+          })
+        );
       };
     }
 
-    # newuidmap/newgidmap open /etc/subuid|subgid with O_NOFOLLOW and fail on store symlinks, so write real files directly.
     (mkIf (cfg.podman || cfg.docker) {
-      system.activationScripts.subuid-materialize = {
-        deps = [ "etc" ];
-        text = ''
-          rm -f /etc/subuid /etc/subgid
-          printf '%s\n' '${defaultUser}:100000:65536' > /etc/subuid
-          printf '%s\n' '${defaultUser}:100000:65536' > /etc/subgid
-          chmod 0644 /etc/subuid /etc/subgid
-        '';
+      users.users.${defaultUser} = {
+        subUidRanges = [
+          {
+            startUid = 100000;
+            count = 65536;
+          }
+        ];
+        subGidRanges = [
+          {
+            startGid = 100000;
+            count = 65536;
+          }
+        ];
       };
     })
 

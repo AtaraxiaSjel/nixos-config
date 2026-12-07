@@ -72,22 +72,23 @@ in
         ataraxia.defaults.users.enable = mkDefault true;
         ataraxia.defaults.zsh.enable = mkDefault (!useHomeManager);
 
+        programs.fuse.enable = mkDefault true;
         programs.nix-index.enable = mkDefault true;
         programs.nix-index-database.comma.enable = mkDefault true;
 
         persist.enable = mkDefault true;
         persist.cache.clean.enable = mkDefault true;
 
-        # Change to `settings.Journal` after 26.11 release
-        services.journald.extraConfig = ''
-          SystemMaxUse=512M
-          MaxRetentionSec=1week
-        ''
-        # Do not compress journal logs if using native fs compression
-        + lib.optionalString fsCompression "Compress=false";
+        xdg.directories.enable = mkDefault true;
+
+        services.journald.settings.Journal = {
+          SystemMaxUse = "512M";
+          MaxRetentionSec = "1week";
+          # Do not compress journal logs if using native fs compression
+          Compress = mkIf fsCompression false;
+        };
         services.speechd.enable = false;
 
-        boot.initrd.systemd.enable = mkDefault true;
         services.userborn.enable = mkDefault true;
         system.etc.overlay.enable = mkDefault false;
         system.etc.overlay.mutable = mkDefault true;
@@ -171,5 +172,11 @@ in
       (mkIf (role == "container") containerRole)
       (mkIf (role == "desktop") desktopRole)
       (mkIf (role == "laptop") laptopRole)
+      (mkIf (useHomeManager && (role == "desktop" || role == "laptop")) {
+        # Workaround for https://github.com/nix-community/home-manager/issues/10203
+        # HM dconf activation runs inside dbus-run-session without
+        # XDG_RUNTIME_DIR, which autostarts gvfsd and leaves a stale ~/.gvfs.
+        systemd.services."home-manager-${defaultUser}".environment.GIO_USE_VFS = "local";
+      })
     ];
 }

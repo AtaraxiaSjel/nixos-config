@@ -2,8 +2,13 @@
 {
   ataraxia.defaults.boot.cachyosKernel = true;
 
-  services.scx.enable = true;
-  services.scx.scheduler = "scx_rustland";
+  services.scx-loader = {
+    enable = true;
+    config = {
+      default_sched = "scx_lavd";
+      default_mode = "Auto";
+    };
+  };
 
   networking.hostId = "b06ca84a";
 

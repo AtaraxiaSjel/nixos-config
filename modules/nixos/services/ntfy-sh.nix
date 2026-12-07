@@ -18,8 +18,8 @@ let
   cfg = config.ataraxia.services.ntfy-sh;
   nginx = config.ataraxia.services.nginx;
   domain = "ntfy.ataraxiadev.com";
-  ntfy-sh-user = config.services.ntfy-sh.user;
-  ntfy-sh-group = config.services.ntfy-sh.group;
+  ntfy-sh-user = users.ntfy-sh.name;
+  ntfy-sh-group = users.ntfy-sh.name;
 in
 {
   options.ataraxia.services.ntfy-sh = {
@@ -41,14 +41,12 @@ in
   config = mkIf cfg.enable {
     sops.secrets.ntfy-firebase = {
       sopsFile = secretsDir + /${cfg.sopsDir}/ntfy.yaml;
-      owner = config.services.ntfy-sh.user;
+      owner = ntfy-sh-user;
       restartUnits = [ "ntfy-sh.service" ];
     };
 
     services.ntfy-sh = {
       enable = true;
-      user = users.ntfy-sh.name;
-      group = users.ntfy-sh.name;
       settings = {
         base-url = "https://${domain}";
         listen-http = "127.0.0.1:${ports.ntfy-sh.str}";
@@ -62,13 +60,18 @@ in
       };
     };
     # Pin uid and gid
-    users.users.${ntfy-sh-user}.uid = users.ntfy-sh.uid;
+    users.users.${ntfy-sh-user} = {
+      description = "ntfy-sh service user";
+      isSystemUser = true;
+      group = ntfy-sh-group;
+      uid = users.ntfy-sh.uid;
+    };
     users.groups.${ntfy-sh-group}.gid = users.ntfy-sh.gid;
 
     systemd.services.ntfy-sh = {
       serviceConfig = {
-        User = mkForce config.services.ntfy-sh.user;
-        Group = mkForce config.services.ntfy-sh.group;
+        User = ntfy-sh-user;
+        Group = ntfy-sh-group;
         DynamicUser = mkForce false;
       };
     };
