@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   useHomeManager,
   ...
 }:
@@ -20,6 +21,8 @@ let
   defaultUser = config.ataraxia.defaults.users.defaultUser;
 in
 {
+  imports = [ inputs.ataraxiasjel-builds.nixosModules.podman-zfs-shim ];
+
   options.ataraxia.virtualisation = {
     docker = mkEnableOption "Enable docker";
     libvirt = mkEnableOption "Enable libvirt";
