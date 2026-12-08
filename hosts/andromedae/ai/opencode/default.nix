@@ -52,10 +52,7 @@ let
       lib
       config
       ;
-    inherit (plugins)
-      notifyPluginDir
-      rtkPluginDir
-      ;
+    inherit (plugins) rtkPluginDir;
   };
 
   sandbox = import ./sandbox.nix {
@@ -71,9 +68,12 @@ let
       prompts
       settings
       ;
+    inherit (plugins) notifyTuiPluginDir;
   };
 in
 {
+  imports = [ ./notify-bridge.nix ];
+
   sops.secrets.context7-apikey.sopsFile = secretsDir + /ai.yaml;
   sops.secrets.gh-token.sopsFile = secretsDir + /misc.yaml;
 

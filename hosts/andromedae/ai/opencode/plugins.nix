@@ -1,4 +1,4 @@
-# Плагины OpenCode v2 (обязаны быть папкой с index.ts).
+# Плагины OpenCode v2: серверные — папка с index.ts, TUI — папка с tui.ts.
 {
   pkgs,
   opencodePkg,
@@ -29,12 +29,16 @@ let
         fi
       '';
 
-  # TUI-уведомления: BEL + OSC 9 о завершении задач, ошибках и запросах разрешений.
-  notifyPluginDir = pkgs.writeTextDir "index.ts" (builtins.readFile ./assets/notify-plugin.ts);
+  # TUI-уведомления: каталог без package.json, поэтому вход резолвится как
+  # tui.ts. package.json с name/exports переключил бы резолв на имя пакета.
+  notifyTuiPluginDir = pkgs.runCommand "opencode-tui-notify" { } ''
+    mkdir -p "$out"
+    cp ${./assets/notify-tui.ts} "$out/tui.ts"
+  '';
 in
 {
   inherit
     rtkPluginDir
-    notifyPluginDir
+    notifyTuiPluginDir
     ;
 }

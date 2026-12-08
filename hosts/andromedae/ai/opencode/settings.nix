@@ -4,7 +4,6 @@
   pkgs,
   lib,
   config,
-  notifyPluginDir,
   rtkPluginDir,
 }:
 
@@ -78,7 +77,6 @@ let
       shell = "${lib.getExe pkgs.bashInteractive}";
       plugins = [
         "oh-my-opencode-slim@latest"
-        notifyPluginDir
         rtkPluginDir
       ];
       # Глобальные разрешения OpenCode v2 (минимизируем шум и риски)

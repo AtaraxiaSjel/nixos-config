@@ -12,6 +12,7 @@
   skills,
   prompts,
   settings,
+  notifyTuiPluginDir,
 }:
 
 let
@@ -27,6 +28,20 @@ let
     omoSlimConfig
     mkOpencodeConfig
     ;
+
+  # CLI-конфиг (cli.json) для TUI-плагинов: env мержится поверх файла, поэтому
+  # внимание встроенного плагина выключено жёстко, а массив plugins заменяет
+  # пользовательский целиком. Встроенный opencode.notifications остаётся
+  # включённым ради тоста "Session failed" в самом TUI.
+  cliConfig = builtins.toJSON {
+    attention = {
+      notifications = false;
+      sound = false;
+    };
+    plugins = [
+      { package = notifyTuiPluginDir; }
+    ];
+  };
 
   # Обёртка-точка входа: гарантирует --standalone и сохраняет PATH хоста (devenv)
   opencodeStandaloneEntry = pkgs.writeShellScript "opencode-jailed-entry" ''
@@ -209,6 +224,7 @@ in
         (set-env "LANG" "en_US.UTF-8")
         (set-env "OPENCODE_DISABLE_AUTOUPDATE" "1")
         (set-env "OPENCODE_CONFIG" "${opencodeConfig}")
+        (set-env "OPENCODE_CLI_CONFIG_CONTENT" cliConfig)
         (set-env "RTK_BIN" "${lib.getExe pkgs.rtk}")
         (set-env "SHELL" "${lib.getExe pkgs.bashInteractive}")
         (set-env "GIT_CONFIG_GLOBAL" "${jailGitConfig}")
@@ -224,6 +240,18 @@ in
         (set-env "AGENT_BROWSER_EXECUTABLE_PATH" "${lib.getExe agentBrowser}")
         (set-env "AGENT_BROWSER_ARGS" "--no-sandbox,--disable-dev-shm-usage")
         (add-runtime "RUNTIME_ARGS+=(--dev-bind /dev/shm /dev/shm)")
+
+        # Сокет уведомлений живёт на хосте. Юнит поднимаем здесь же: логин и
+        # запуск oc расходятся по времени, а bind несуществующего файла уронил
+        # бы bwrap. В клетку попадает только сам сокет — без D-Bus и звука.
+        (add-runtime ''
+          ${pkgs.systemd}/bin/systemctl --user start opencode-notify.socket >/dev/null 2>&1 || true
+          if [ -S "$XDG_RUNTIME_DIR/opencode-notify.sock" ]; then
+            RUNTIME_ARGS+=(
+              --ro-bind "$XDG_RUNTIME_DIR/opencode-notify.sock" "$XDG_RUNTIME_DIR/opencode-notify.sock"
+            )
+          fi
+        '')
 
         # secrets
         (try-ro-bind config.sops.secrets.context7-apikey.path "/run/secrets/context7_api_key")
