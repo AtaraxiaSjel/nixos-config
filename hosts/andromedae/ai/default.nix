@@ -40,7 +40,7 @@ in
 {
   imports = [
     inputs.ataraxiasjel-nur.homeManagerModules.mcp-gateway
-    ./opencode.nix
+    ./opencode
   ];
 
   home.packages =
