@@ -72,8 +72,8 @@ in
           healthTimeout = "5s";
           user = "${users.tinyauth.uidStr}:${users.tinyauth.gidStr}";
           # updater: strategy=semver-best, semver=>=5.0,<6.0, variant=-distroless
-          # Tags: v5.0.7-distroless, v5.0-distroless, v5-distroless
-          image = "ghcr.io/steveiliop56/tinyauth@sha256:e31ae2bac566cfe4687a8a54121a884ce25c4869995075f8e7e3d352bcd59241";
+          # Tags: v5.2-distroless, v5.2.0-distroless, v5-distroless
+          image = "ghcr.io/tinyauthapp/tinyauth@sha256:aff752a57511f9346109b4d427c132db71dfa480138698e1f42feaf335f7cda9";
           networks = with networks; [
             br-services.ref
             lldap.ref
