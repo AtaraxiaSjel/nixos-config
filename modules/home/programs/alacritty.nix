@@ -35,8 +35,7 @@ in
         };
         font = {
           normal = {
-            family = fonts.mono.family;
-            style = "Regular";
+            family = "monospace";
           };
           size = fonts.size.small;
         };

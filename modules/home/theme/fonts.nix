@@ -25,14 +25,19 @@ in
         enable = true;
         defaultFonts = {
           emoji = [ fonts.emoji.family ];
-          monospace = [ fonts.mono.family ];
+          monospace = [
+            fonts.mono.family
+            fonts.emoji.family
+          ];
           sansSerif = [
             fonts.sans.family
             fonts.cyrillic.family
+            fonts.emoji.family
           ];
           serif = [
             fonts.serif.family
             fonts.cyrillic.family
+            fonts.emoji.family
           ];
         };
       };
