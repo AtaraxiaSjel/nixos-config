@@ -5,7 +5,7 @@
         "wave.ataraxiadev.com",
         "incus.ataraxiadev.com"
       ],
-      "outbound": "🏠 Home | TCP | TCP"
+      "outbound": "🏠 Home | TCP"
     },
     {
       "ip_cidr": ["10.10.10.0/24"],
