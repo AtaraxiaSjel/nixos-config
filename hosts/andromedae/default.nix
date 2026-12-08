@@ -126,7 +126,6 @@ in
   # Home-manager
   home-manager.users.${defaultUser} = { config, lib, ... }: {
     imports = [ ./ai ];
-    # sops.age.keyFile = "/home/${config.home.username}/.config/sops/age/keys.txt";
     sops.age.keyFile = age-secret-keys;
     nix.extraOptions = ''
       !include ${gh-token-nix}
@@ -220,7 +219,7 @@ in
       awscli2
       bubblewrap
       ccache
-      dig.dnsutils
+      dnsutils
       ffmpeg
       freerdp
       handbrake
