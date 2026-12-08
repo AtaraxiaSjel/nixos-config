@@ -45,8 +45,8 @@ in
         addCapabilities = [ "NET_ADMIN" ];
         ulimits = [ "nofile=1048576:1048576" ];
         # updater: track=3
-        # Tags: latest, 3.4.6
-        image = "docker.io/remnawave/node@sha256:3d5fde656a36920f53c5c080f2dc821df8318f453803b07c4e5242752a549d69";
+        # Tags: latest, 3.4.3
+        image = "docker.io/remnawave/node@sha256:793f4ac52289f680ea2b12be8047e93f68b710c22ca93b52b9448a6fef7eaaa6";
       };
     };
 
