@@ -375,6 +375,7 @@ in
     wal_init_zero = "off";
     wal_recycle = "off";
   };
+  programs.extra-container.enable = true;
   programs.obs-studio.enable = true;
   programs.obs-studio.package =
     inputs.ataraxiasjel-builds.packages.${pkgs.stdenv.hostPlatform.system}.obs-studio;
