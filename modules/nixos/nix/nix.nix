@@ -65,8 +65,6 @@ in
           "https://ataraxia-builds.cachix.org"
           "https://cache.numtide.com"
           "https://devenv.cachix.org"
-          "https://cache.xinux.uz"
-          # "https://attic.xuyh0120.win/lantian"
         ];
         extra-trusted-public-keys = [
           "andromedae:ES7JqlM1nQRUXTv/oHbslnYyJjYfwSprVQq6sLVMR8g="
@@ -77,8 +75,6 @@ in
           "ataraxia-builds.cachix.org-1:TlyNIeTzx4a3Zh3ZCSF10u3O0wLbB31aL2h8xHudDRg="
           "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
           "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
-          "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
-          # "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
         ];
         trusted-users = [ "root" ];
         use-xdg-base-directories = true;
