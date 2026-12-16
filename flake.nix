@@ -389,6 +389,7 @@
               packages =
                 builtins.attrValues {
                   inherit (pkgs)
+                    age
                     jq
                     nixd
                     nixfmt
