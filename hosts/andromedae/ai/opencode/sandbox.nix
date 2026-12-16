@@ -111,6 +111,7 @@ let
       python3
       rtk
       ruff
+      tree-sitter
       ty
       uv
       wl-clipboard
@@ -151,6 +152,7 @@ let
     inherit (config.nix) package;
     inherit (pkgs)
       deadnix
+      devenv
       nix-diff
       nix-tree
       nix-update
@@ -286,6 +288,33 @@ in
             --ro-bind "${jailBashrc}" "$HOME/.bashrc"
             --ro-bind "${jailInputrc}" "$HOME/.inputrc"
           )
+        '')
+        # --bind PATH (rw) / --ro-bind PATH (ro) монтируют путь хоста в клетку
+        # по тому же абсолютному пути; флаги вырезаются, чтобы не попасть в opencode.
+        (add-runtime ''
+          JAIL_ARGV=()
+          while [ "$#" -gt 0 ]; do
+            case "$1" in
+              --bind | --ro-bind)
+                if [ "$#" -lt 2 ] || [ ! -e "$2" ]; then
+                  echo "oc: $1: path does not exist" >&2
+                  exit 2
+                fi
+                P="$(realpath -e -- "$2")"
+                if [ "$1" = "--bind" ]; then
+                  RUNTIME_ARGS+=(--bind "$P" "$P")
+                else
+                  RUNTIME_ARGS+=(--ro-bind "$P" "$P")
+                fi
+                shift 2
+                ;;
+              *)
+                JAIL_ARGV+=("$1")
+                shift
+                ;;
+            esac
+          done
+          set -- "''${JAIL_ARGV[@]}"
         '')
       ]
     );
