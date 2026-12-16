@@ -114,11 +114,11 @@ in
         ataraxia.programs.zathura.enable = mkDefault true;
         ataraxia.wayland.enable = mkDefault true;
         ataraxia.wayland.hyprland.enable = mkDefault true;
-        ataraxia.wayland.mako.enable = mkDefault true;
         ataraxia.wayland.waybar.enable = mkDefault true;
         ataraxia.wayland.wlogout.enable = mkDefault true;
 
         ataraxia.wayland.noctalia.enable = mkDefault true;
+        ataraxia.wayland.mako.enable = mkDefault false;
 
         home.sessionVariables = {
           BROWSER = "xdg-open";
