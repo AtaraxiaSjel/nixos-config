@@ -20,6 +20,11 @@ in
       settings.PasswordAuthentication = false;
       settings.PermitRootLogin = "no";
       settings.X11Forwarding = false;
+      settings.KexAlgorithms = [
+        "mlkem768x25519-sha256"
+        "sntrup761x25519-sha512"
+        "sntrup761x25519-sha512@openssh.com"
+      ];
       extraConfig = "StreamLocalBindUnlink yes";
       ports = cfg.ports;
     };
