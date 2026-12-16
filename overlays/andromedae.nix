@@ -30,7 +30,7 @@ let
     name = "${lib.getName final-eden}-wrapped-${lib.getVersion final-eden}";
     paths = [ final-eden ];
     preferLocalBuild = true;
-    nativeBuildInputs = [ pkgs.makeWrapper ];
+    nativeBuildInputs = [ prev.makeWrapper ];
     postBuild = ''
       rm -f $out/bin/eden
       ln -sf ${eden-launcher} $out/bin/eden
