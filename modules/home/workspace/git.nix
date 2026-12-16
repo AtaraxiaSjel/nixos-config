@@ -32,6 +32,10 @@ in
             email = "ataraxiadev@ataraxiadev.com";
             name = "Dmitriy Kholkin";
           };
+          url."git@github.com:".insteadOf = [
+            "https://github.com/"
+            "git://github.com/"
+          ];
         };
         signing = {
           signByDefault = true;
