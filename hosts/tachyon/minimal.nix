@@ -112,16 +112,16 @@
     withFirstboot = false; # factory-init wizard; image is preconfigured.
     withHomed = false; # portable LUKS homes (`homectl`); we use userborn.
     withHostnamed = false; # `hostnamectl` + API; hostname is a file.
-    withImportd = false; # nspawn image pulls (`machinectl pull-tar`).
+    # withImportd = false; # nspawn image pulls (`machinectl pull-tar`).
     withKexectools = false; # fast kexec reboots; untested on U-Boot.
     withLibarchive = false; # tar linkage; only served dropped components.
-    withLocaled = false; # `localectl` + API; locale is a file.
-    withNspawn = false; # nspawn containers; incus/LXC is the runtime.
+    # withLocaled = false; # `localectl` + API; locale is a file.
+    # withNspawn = false; # nspawn containers; incus/LXC is the runtime.
     withPasswordQuality = false; # pw strength checks; served homed only.
     withPortabled = false; # portable service images (`portablectl`).
-    withRemote = false; # journal push/pull over HTTP + curl linkage.
+    # withRemote = false; # journal push/pull over HTTP + curl linkage.
     withRepart = false; # declarative partition management; layout fixed.
-    withShellCompletions = false; # tab-completion for systemd tools.
+    # withShellCompletions = false; # tab-completion for systemd tools.
     withSysupdate = false; # A/B image updates; we deploy via rebuild.
     withTimedated = false; # `timedatectl` + API; timesyncd daemon KEPT,
     # so NTP still works — only the control tool is gone.

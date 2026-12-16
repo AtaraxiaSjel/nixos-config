@@ -3,11 +3,6 @@
 # Purpose: price incus in isolation via diff-closures against the baseline.
 { pkgs, ... }:
 {
-  # Router policy: modern stack only (nftables, networkd), no legacy
-  # scripted networking. nftables backend is also a hard requirement of
-  # the stock incus module (it refuses to evaluate on iptables).
-  networking.nftables.enable = true;
-
   virtualisation.incus = {
     enable = true;
     # Web UI priced at +20 MiB (single self-contained path), worth it.
@@ -87,18 +82,5 @@
         };
       }
     ];
-  };
-
-  # Unprivileged containers use root's allocation (incusd runs as root, so a
-  # same-name `incus` user would be ignored); 100000:262144 = four 64k slices.
-  # newuidmap opens /etc/subuid with O_NOFOLLOW, so write real files directly.
-  system.activationScripts.subuid-materialize = {
-    deps = [ "etc" ];
-    text = ''
-      rm -f /etc/subuid /etc/subgid
-      printf '%s\n' 'root:100000:262144' > /etc/subuid
-      printf '%s\n' 'root:100000:262144' > /etc/subgid
-      chmod 0644 /etc/subuid /etc/subgid
-    '';
   };
 }
