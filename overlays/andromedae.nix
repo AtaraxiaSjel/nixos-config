@@ -9,9 +9,12 @@ let
     localSystem = { inherit system; };
   };
 
-  eden-zenver5 = unstable.eden.overrideAttrs (old: {
-    NIX_CFLAGS_COMPILE = (old.NIX_CFLAGS_COMPILE or "") + " -march=znver5 -mtune=znver5";
-  });
+  # eden-zenver5 = unstable.eden.overrideAttrs (old: {
+  #   NIX_CFLAGS_COMPILE = (old.NIX_CFLAGS_COMPILE or "") + " -march=znver5 -mtune=znver5";
+  # });
+  # final-eden = eden-zenver5;
+  final-eden = unstable.eden;
+
   eden-launcher = prev.writeShellScript "eden-launcher" ''
     ${prev.d3stick} &
     STICK_PID=$!
@@ -19,14 +22,15 @@ let
       kill "$STICK_PID" 2>/dev/null
     }
     trap cleanup EXIT INT TERM
-    ${eden-zenver5}/bin/eden "$@"
+    ${final-eden}/bin/eden "$@"
   '';
+
   eden-with-d3 = prev.symlinkJoin {
-    inherit (eden-zenver5) meta version;
-    name = "${lib.getName eden-zenver5}-wrapped-${lib.getVersion eden-zenver5}";
-    paths = [ eden-zenver5 ];
+    inherit (final-eden) meta version;
+    name = "${lib.getName final-eden}-wrapped-${lib.getVersion final-eden}";
+    paths = [ final-eden ];
     preferLocalBuild = true;
-    buildInputs = [ prev.makeWrapper ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       rm -f $out/bin/eden
       ln -sf ${eden-launcher} $out/bin/eden
