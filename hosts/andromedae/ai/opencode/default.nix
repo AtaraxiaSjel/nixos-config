@@ -10,7 +10,7 @@
   lib,
   pkgs,
   inputs,
-  secretsDir,
+  osConfig ? null,
   ...
 }:
 
@@ -42,6 +42,7 @@ let
   '';
 
   jail = inputs.jail-nix.lib.init pkgs;
+  sopsSecrets = osConfig.sops.secrets;
 
   skills = import ./skills.nix { inherit pkgs agent-browser; };
   plugins = import ./plugins.nix { inherit pkgs opencodePkg; };
@@ -60,6 +61,7 @@ let
       pkgs
       lib
       config
+      sopsSecrets
       jail
       agent-browser
       agentBrowser
@@ -73,9 +75,6 @@ let
 in
 {
   imports = [ ./notify-bridge.nix ];
-
-  sops.secrets.context7-apikey.sopsFile = secretsDir + /shared/ai.yaml;
-  sops.secrets.gh-token.sopsFile = secretsDir + /shared/misc.yaml;
 
   home.packages = [
     agent-browser

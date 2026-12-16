@@ -11,7 +11,6 @@ let
   inherit (lib) getName getVersion mkForce;
   defaultUser = config.ataraxia.defaults.users.defaultUser;
   gh-token-nix = config.sops.secrets.gh-token-nix.path;
-  age-secret-keys = config.sops.secrets.age-secret-keys.path;
 
   lanAddress = "10.10.10.100";
 
@@ -43,10 +42,17 @@ in
   nixpkgs.overlays = [
     (final: prev: (import (flake-self + /overlays/andromedae.nix) inputs) final prev)
   ];
-
   sops.secrets.nix-secret-key.sopsFile = secretsDir + /${config.networking.hostName}/nix.yaml;
-  sops.secrets.age-secret-keys = {
-    sopsFile = secretsDir + /${config.networking.hostName}/age.yaml;
+  sops.secrets.context7-apikey = {
+    sopsFile = secretsDir + /shared/ai.yaml;
+    owner = defaultUser;
+  };
+  sops.secrets.gh-token = {
+    sopsFile = secretsDir + /shared/misc.yaml;
+    owner = defaultUser;
+  };
+  sops.secrets.mcp-gateway = {
+    sopsFile = secretsDir + /shared/ai.yaml;
     owner = defaultUser;
   };
   sops.secrets.niks3-api-token = {
@@ -126,7 +132,6 @@ in
   # Home-manager
   home-manager.users.${defaultUser} = { config, lib, ... }: {
     imports = [ ./ai ];
-    sops.age.keyFile = age-secret-keys;
     nix.extraOptions = ''
       !include ${gh-token-nix}
     '';

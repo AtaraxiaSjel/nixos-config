@@ -3,7 +3,7 @@
   lib,
   pkgs,
   inputs,
-  secretsDir,
+  osConfig,
   customLib,
   ...
 }:
@@ -54,10 +54,6 @@ in
   home.sessionVariables = {
     PI_CODING_AGENT_DIR = piConfigDir;
   };
-
-  sops.secrets.nordrouter-apikey.sopsFile = secretsDir + /shared/ai.yaml;
-  sops.secrets.commandcode-apikey.sopsFile = secretsDir + /shared/ai.yaml;
-  sops.secrets.mcp-gateway.sopsFile = secretsDir + /shared/ai.yaml;
 
   virtualisation.quadlet.containers.cc-proxy = {
     autoStart = true;
@@ -183,7 +179,7 @@ in
 
   services.mcp-gateway = {
     enable = true;
-    environmentFile = config.sops.secrets.mcp-gateway.path;
+    environmentFile = osConfig.sops.secrets.mcp-gateway.path;
     stateDir = "${config.xdg.stateHome}/mcp-gateway";
     settings = {
       server = {

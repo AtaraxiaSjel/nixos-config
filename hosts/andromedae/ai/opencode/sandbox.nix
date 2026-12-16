@@ -5,6 +5,7 @@
   pkgs,
   lib,
   config,
+  sopsSecrets,
   jail,
   agent-browser,
   agentBrowser,
@@ -256,8 +257,8 @@ in
         '')
 
         # secrets
-        (try-ro-bind config.sops.secrets.context7-apikey.path "/run/secrets/context7_api_key")
-        (try-ro-bind config.sops.secrets.gh-token.path "/run/secrets/gh_token")
+        (try-ro-bind sopsSecrets.context7-apikey.path "/run/secrets/context7_api_key")
+        (try-ro-bind sopsSecrets.gh-token.path "/run/secrets/gh_token")
       ]
       ++ lib.optionals enableNix [
         (ro-bind "/etc/nix" "/etc/nix")
