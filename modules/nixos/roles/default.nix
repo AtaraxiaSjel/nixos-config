@@ -23,6 +23,10 @@ let
   fs = config.ataraxia.filesystems;
   fsCompression = fs.zfs.enable || fs.btrfs.enable;
   role = config.ataraxia.defaults.role;
+
+  sopsKeyDir =
+    if config.persist.enable then "${config.persist.persistRoot}/sops-nix" else "/var/lib/sops-nix";
+  sopsKeyFile = "${sopsKeyDir}/age_key";
 in
 {
   options.ataraxia.defaults = {
@@ -46,6 +50,18 @@ in
       noneRole = {
         programs.nix-index.enable = mkPreferable false;
         programs.nix-index-database.comma.enable = mkPreferable false;
+        # Sops PQ
+        sops.age.keyFile = sopsKeyFile;
+        # Disable key generation to ensure it always uses your key or fails fast
+        sops.age.generateKey = false;
+        # Disable SSH/GPG key scanning
+        sops.age.sshKeyPaths = [ ];
+        sops.gnupg.sshKeyPaths = [ ];
+        systemd.tmpfiles.rules = [
+          "d ${sopsKeyDir} 1700 root root - -"
+          "e ${sopsKeyDir} 1700 root root - -"
+          "z ${sopsKeyFile} 0600 root root - -"
+        ];
       };
       containerRole = recursiveUpdate noneRole {
         ataraxia.profiles.hardened = mkDefault true;
@@ -61,7 +77,7 @@ in
         services.speechd.enable = false;
         services.userborn.enable = mkDefault true;
       };
-      baseRole = {
+      baseRole = recursiveUpdate noneRole {
         ataraxia.defaults.boot.enable = mkDefault true;
         ataraxia.defaults.determinate-nix.enable = mkDefault true;
         ataraxia.defaults.hardware.enable = mkDefault true;
