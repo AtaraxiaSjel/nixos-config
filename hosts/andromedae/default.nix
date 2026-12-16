@@ -399,7 +399,11 @@ in
   ];
 
   networking.firewall = {
-    allowedTCPPorts = [ 30980 ];
+    allowedTCPPorts = [
+      3724
+      8085
+      30980
+    ];
     allowedUDPPorts = [
       5555
       30980
