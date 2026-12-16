@@ -43,17 +43,14 @@ in
     ./opencode
   ];
 
-  home.packages =
-    with llm-agents;
-    [
-      (getWrapped opencode2)
-      (getWrapped opencode2-desktop)
-      (getWrapped pi)
-      (getWrapped command-code)
-      (getWrapped zcode)
-      (openchamber.override { opencode2 = (getWrapped opencode2); })
-    ]
-    ++ [ pkgs.rustingstrata ];
+  home.packages = with llm-agents; [
+    (getWrapped opencode2)
+    (getWrapped opencode2-desktop)
+    (getWrapped pi)
+    (getWrapped command-code)
+    (getWrapped zcode)
+    (openchamber.override { opencode2 = (getWrapped opencode2); })
+  ];
   home.sessionVariables = {
     PI_CODING_AGENT_DIR = piConfigDir;
   };
@@ -105,12 +102,17 @@ in
       #   };
       # };
       providers = {
-        rustingstrata = {
-          name = "RustingStrata (local)";
+        llama-cpp = {
+          name = "Llama.cpp (local)";
           package = "@opencode/ai/providers/openai-compatible";
           settings = {
             apiKey = "local";
-            baseURL = "http://127.0.0.1:9932/v1";
+            baseURL = "http://127.0.0.1:9931/v1";
+          };
+          modelsDiscovery = {
+            enabled = true;
+            smartModelName = true;
+            modelInfoFormat = "models.dev";
           };
           models = {
             qwen4-35b = {
@@ -164,198 +166,6 @@ in
                   id = "xhigh";
                   settings = {
                     reasoningEffort = "xhigh";
-                  };
-                }
-              ];
-            };
-          };
-        };
-        llama-cpp = {
-          name = "llama.cpp (local)";
-          package = "@opencode/ai/providers/openai-compatible";
-          settings = {
-            baseURL = "http://localhost:9931/v1";
-            apiKey = "local";
-            modelsDiscovery = {
-              enabled = true;
-              smartModelName = true;
-              modelInfoFormat = "models.dev";
-            };
-          };
-        };
-        commandcode = {
-          name = "CommandCode";
-          package = "aisdk:@ai-sdk/openai-compatible";
-          settings = {
-            apiKey = "{env:COMMANDCODE_API_KEY}";
-            baseURL = "http://localhost:3050/v1";
-          };
-          models = {
-            "deepseek/deepseek-v4.1-flash" = {
-              name = "DeepSeek V4.1 Flash";
-              settings = {
-                reasoningEffort = "high";
-              };
-              limit = {
-                context = 262144;
-                output = 65536;
-              };
-              cost = {
-                input = 0.15;
-                output = 0.6;
-                cache = {
-                  read = 0.003;
-                };
-              };
-              capabilities = {
-                reasoning = {
-                  supported = true;
-                  effort = [
-                    "none"
-                    "low"
-                    "high"
-                    "max"
-                  ];
-                };
-              };
-              variants = [
-                {
-                  id = "none";
-                  settings = {
-                    reasoningEffort = "none";
-                  };
-                }
-                {
-                  id = "low";
-                  settings = {
-                    reasoningEffort = "low";
-                  };
-                }
-                {
-                  id = "high";
-                  settings = {
-                    reasoningEffort = "high";
-                  };
-                }
-                {
-                  id = "max";
-                  settings = {
-                    reasoningEffort = "max";
-                  };
-                }
-              ];
-            };
-            "meta/muse-spark-1.3-contributor" = {
-              name = "Muse Spark 1.3 Contributor";
-              settings = {
-                reasoningEffort = "high";
-              };
-              limit = {
-                context = 262144;
-                output = 65536;
-              };
-              cost = {
-                input = 0.1;
-                output = 0.2;
-                cache = {
-                  read = 0.002;
-                };
-              };
-              capabilities = {
-                reasoning = {
-                  supported = true;
-                  effort = [
-                    "none"
-                    "low"
-                    "medium"
-                    "high"
-                    "xhigh"
-                  ];
-                };
-              };
-              variants = [
-                {
-                  id = "none";
-                  settings = {
-                    reasoningEffort = "none";
-                  };
-                }
-                {
-                  id = "low";
-                  settings = {
-                    reasoningEffort = "low";
-                  };
-                }
-                {
-                  id = "medium";
-                  settings = {
-                    reasoningEffort = "medium";
-                  };
-                }
-                {
-                  id = "high";
-                  settings = {
-                    reasoningEffort = "high";
-                  };
-                }
-                {
-                  id = "xhigh";
-                  settings = {
-                    reasoningEffort = "xhigh";
-                  };
-                }
-              ];
-            };
-            "z-ai/glm-5.3-flash" = {
-              name = "GLM-5.3 Flash";
-              settings = {
-                reasoningEffort = "high";
-              };
-              limit = {
-                context = 262144;
-                output = 65536;
-              };
-              cost = {
-                input = 0.15;
-                output = 0.5;
-                cache = {
-                  read = 0.03;
-                };
-              };
-              capabilities = {
-                reasoning = {
-                  supported = true;
-                  effort = [
-                    "none"
-                    "low"
-                    "high"
-                    "max"
-                  ];
-                };
-              };
-              variants = [
-                {
-                  id = "none";
-                  settings = {
-                    reasoningEffort = "none";
-                  };
-                }
-                {
-                  id = "low";
-                  settings = {
-                    reasoningEffort = "low";
-                  };
-                }
-                {
-                  id = "high";
-                  settings = {
-                    reasoningEffort = "high";
-                  };
-                }
-                {
-                  id = "max";
-                  settings = {
-                    reasoningEffort = "max";
                   };
                 }
               ];
