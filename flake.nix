@@ -359,9 +359,25 @@
                   # Source (non-flake) input: plain `inputs`, not `inputs'`.
                   armbianSrc = inputs.armbian-build;
                 };
+                tachyonImageSize = null;
+                mkTachyonImage =
+                  imageSize:
+                  inputs.nixos-nanopi-r3s.lib.mkImage {
+                    # Build tools only (btrfs-progs, dosfstools, mtools,
+                    # util-linux, xz); the image itself is arch-independent
+                    # data, so x86_64 host + aarch64 system is the normal flow.
+                    pkgs = inputs'.nixpkgs.legacyPackages.x86_64-linux;
+                    model = "r3s-lts";
+                    # Must be a full nixosConfiguration (mkImage reads .config).
+                    system = self.nixosConfigurations.tachyon;
+                    fs = "btrfs";
+                    imageName = "tachyon";
+                    inherit imageSize;
+                  };
               in
               {
                 tachyon-kernel = tachyonKernel.kernel;
+                tachyon-image = mkTachyonImage tachyonImageSize;
               }
             );
             devShells.default = pkgs.mkShell {
