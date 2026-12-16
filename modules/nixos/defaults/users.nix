@@ -54,6 +54,8 @@ in
       garage = 357;
       memos = 358;
       memogram = 359;
+      flibrary = 360;
+      ytqueue = 361;
     };
   };
 }

@@ -65,6 +65,7 @@ in
       uptime-kuma = 3110;
       vaultwarden = 8812;
       vaultwarden-ws = 3012;
+      ytqueue = 8335;
 
       jellyfin = 8011;
       kavita = 8015;

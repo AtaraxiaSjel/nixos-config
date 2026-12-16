@@ -1052,6 +1052,26 @@
         "type": "github"
       }
     },
+    "ytqueue": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796842683,
+        "narHash": "sha256-UIRmVCUkyPeDJ4H6Vh67eewcoeC9+Zj0bT/Fho5ooXg=",
+        "owner": "ataraxiasjel",
+        "repo": "ytqueue",
+        "rev": "93e75b9c4d6ce73c9853c2f11f1700613089e027",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ataraxiasjel",
+        "repo": "ytqueue",
+        "type": "github"
+      }
+    },
     "zen-browser": {
       "inputs": {
         "home-manager": [

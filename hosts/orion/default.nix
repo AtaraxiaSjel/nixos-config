@@ -178,6 +178,7 @@ in
   ataraxia.services.suwayomi.enable = true;
   ataraxia.services.syncyomi.enable = true;
   ataraxia.services.vaultwarden.enable = true;
+  ataraxia.services.ytqueue.enable = true;
   ataraxia.services.headscale.enable = true;
   ataraxia.services.headscale.extraDns = unique (
     concatLists (
