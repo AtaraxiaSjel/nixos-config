@@ -55,9 +55,9 @@ in
     PI_CODING_AGENT_DIR = piConfigDir;
   };
 
-  sops.secrets.nordrouter-apikey.sopsFile = secretsDir + /ai.yaml;
-  sops.secrets.commandcode-apikey.sopsFile = secretsDir + /ai.yaml;
-  sops.secrets.mcp-gateway.sopsFile = secretsDir + /ai.yaml;
+  sops.secrets.nordrouter-apikey.sopsFile = secretsDir + /shared/ai.yaml;
+  sops.secrets.commandcode-apikey.sopsFile = secretsDir + /shared/ai.yaml;
+  sops.secrets.mcp-gateway.sopsFile = secretsDir + /shared/ai.yaml;
 
   virtualisation.quadlet.containers.cc-proxy = {
     autoStart = true;

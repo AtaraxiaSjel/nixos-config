@@ -18,7 +18,7 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets.cf-dns-api = {
-      sopsFile = secretsDir + /misc.yaml;
+      sopsFile = secretsDir + /shared/misc.yaml;
       owner = "acme";
     };
     security.acme = {

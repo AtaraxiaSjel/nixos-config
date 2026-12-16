@@ -35,7 +35,7 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets.${cfg.config} = {
-      sopsFile = secretsDir + /proxy.yaml;
+      sopsFile = secretsDir + /shared/proxy.yaml;
       restartUnits = [ "sing-box.service" ];
       mode = "0600";
       owner = users.singbox.name;

@@ -8,8 +8,8 @@
 {
   imports = [ inputs.ataraxiasjel-nur.nixosModules.rustic ];
 
-  sops.secrets.rustic-nas-pass.sopsFile = secretsDir + /rustic.yaml;
-  sops.secrets.rustic-backups-s3-env.sopsFile = secretsDir + /rustic.yaml;
+  sops.secrets.rustic-nas-pass.sopsFile = secretsDir + /shared/rustic.yaml;
+  sops.secrets.rustic-backups-s3-env.sopsFile = secretsDir + /shared/rustic.yaml;
   services.rustic.backups =
     let
       label = "hypervisor-nas";
@@ -97,11 +97,11 @@
     };
 
   sops.secrets.rustic-yandex-backup = {
-    sopsFile = secretsDir + /rustic.yaml;
+    sopsFile = secretsDir + /shared/rustic.yaml;
     owner = "vaultwarden";
   };
   sops.secrets.rustic-cloudru-backup = {
-    sopsFile = secretsDir + /rustic.yaml;
+    sopsFile = secretsDir + /shared/rustic.yaml;
     owner = "vaultwarden";
   };
   services.rustic-new = {

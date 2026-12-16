@@ -50,12 +50,12 @@ in
     owner = defaultUser;
   };
   sops.secrets.niks3-api-token = {
-    sopsFile = secretsDir + /misc.yaml;
+    sopsFile = secretsDir + /shared/misc.yaml;
     owner = defaultUser;
   };
   # Github api token for rate-limiting
   sops.secrets.gh-token-nix = {
-    sopsFile = secretsDir + /misc.yaml;
+    sopsFile = secretsDir + /shared/misc.yaml;
     owner = defaultUser;
     group = "root";
     mode = "440";

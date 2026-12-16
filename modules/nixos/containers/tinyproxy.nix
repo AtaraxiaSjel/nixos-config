@@ -17,7 +17,7 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets.tinyproxy-singbox = {
-      sopsFile = secretsDir + /proxy.yaml;
+      sopsFile = secretsDir + /shared/proxy.yaml;
       restartUnits = [ "container@tinyproxy.service" ];
       mode = "0600";
     };

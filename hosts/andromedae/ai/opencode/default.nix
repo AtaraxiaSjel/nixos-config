@@ -74,8 +74,8 @@ in
 {
   imports = [ ./notify-bridge.nix ];
 
-  sops.secrets.context7-apikey.sopsFile = secretsDir + /ai.yaml;
-  sops.secrets.gh-token.sopsFile = secretsDir + /misc.yaml;
+  sops.secrets.context7-apikey.sopsFile = secretsDir + /shared/ai.yaml;
+  sops.secrets.gh-token.sopsFile = secretsDir + /shared/misc.yaml;
 
   home.packages = [
     agent-browser

@@ -49,8 +49,8 @@ in
   };
   imports = [ inputs.ataraxiasjel-nur.nixosModules.rustic ];
   config = mkIf (config.backups.postgresql != { }) {
-    sops.secrets.rustic-postgresql-s3-env.sopsFile = mkDefault (secretsDir + /rustic.yaml);
-    sops.secrets.rustic-postgresql-pass.sopsFile = mkDefault (secretsDir + /rustic.yaml);
+    sops.secrets.rustic-postgresql-s3-env.sopsFile = mkDefault (secretsDir + /shared/rustic.yaml);
+    sops.secrets.rustic-postgresql-pass.sopsFile = mkDefault (secretsDir + /shared/rustic.yaml);
     sops.secrets.rustic-postgresql-s3-env.owner = "postgres";
     sops.secrets.rustic-postgresql-pass.owner = "postgres";
 

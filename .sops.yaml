@@ -10,19 +10,6 @@ keys:
   - &redshift age16h9jjmc72mg9funqzu3lhft023wwyfmw8njcr465z74u8q0ytvhsvdde2k
   - &vega age1pu952207c8cttej5pqw949gj9fzfh2hztuukqdv0a36vss8q8eaqx45wuq
 creation_rules:
-  - path_regex: secrets/[^/]+\.(yaml|json|env|ini|bin|enc)$
-    key_groups:
-      - age:
-          - *ataraxia
-          - *andromedae
-          - *blueshift
-          - *cloverleaf
-          - *cygnus
-          - *matrix
-          - *orion
-          - *quasar
-          - *redshift
-          - *vega
   - path_regex: secrets/andromedae/[^/]+\.(yaml|json|env|ini|bin|enc)$
     key_groups:
       - age:
@@ -67,4 +54,17 @@ creation_rules:
     key_groups:
       - age:
           - *ataraxia
+          - *vega
+  - path_regex: secrets/shared/[^/]+\.(yaml|json|env|ini|bin|enc)$
+    key_groups:
+      - age:
+          - *ataraxia
+          - *andromedae
+          - *blueshift
+          - *cloverleaf
+          - *cygnus
+          - *matrix
+          - *orion
+          - *quasar
+          - *redshift
           - *vega

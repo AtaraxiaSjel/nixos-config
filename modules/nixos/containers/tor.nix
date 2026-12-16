@@ -137,7 +137,7 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets.tor-container = {
-      sopsFile = secretsDir + /proxy.yaml;
+      sopsFile = secretsDir + /shared/proxy.yaml;
       # Apply bridge rotation without manual intervention.
       restartUnits = [ "tor-proxy.service" ];
     };

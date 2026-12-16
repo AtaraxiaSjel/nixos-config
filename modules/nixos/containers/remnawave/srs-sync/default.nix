@@ -41,7 +41,7 @@ in
       restartUnits = [ "srs-sync.service" ];
     };
     sops.secrets.srs-sync-ssh-key = {
-      sopsFile = secretsDir + /id_deploy.enc;
+      sopsFile = secretsDir + /shared/id_deploy.enc;
       format = "binary";
       owner = users.srs-sync.name;
       restartUnits = [ "srs-sync.service" ];
