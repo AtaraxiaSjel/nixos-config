@@ -149,7 +149,6 @@ in
   ataraxia.containers.flaresolverr.enable = true;
   ataraxia.containers.garage-webui.enable = true;
   ataraxia.containers.home-assistant.enable = true;
-  ataraxia.containers.inpx-web.enable = true;
   ataraxia.containers.kasmweb.enable = true;
   ataraxia.containers.lampac.enable = true;
   ataraxia.containers.lldap.enable = true;
@@ -165,6 +164,7 @@ in
   ataraxia.containers.uptime-kuma.enable = true;
   ataraxia.security.acme.enable = true;
   ataraxia.services.endfield-daily.enable = true;
+  ataraxia.services.flibrary-opds.enable = true;
   ataraxia.services.forgejo.enable = true;
   ataraxia.services.garage.enable = true;
   ataraxia.services.kiwix-serve.enable = true;

@@ -34,6 +34,7 @@ in
       docker-socket-proxy = 2375;
       filestash = 8334;
       flaresolverr = 8191;
+      flibrary = 12791;
       forgejo = 6000;
       garage-api = 3903;
       garage-rpc = 3901;
